@@ -26,4 +26,4 @@ The donation buttons only open Buy Me a Coffee or Square in a new tab when you c
 Remove your mutes in the popup, or click **Reset** next to the hidden counter. Removing the extension deletes everything Watcher for Reddit saved.
 
 ## Contact
-Open an issue at https://github.com/skydev1975-coder/Reddit_Watcher/issues
+Open an issue at https://github.com/skydev1975-coder/Watcher_for_Reddit/issues
