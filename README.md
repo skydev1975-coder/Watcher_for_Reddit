@@ -47,3 +47,5 @@ and your lists are saved in your own browser. Full policy: [PRIVACY.md](PRIVACY.
 
 ---
 by **skyDev** · [Anti Ripple](https://antiripple.github.io) · Support / more apps
+
+**[Get more apps on App Hub](https://antiripple.github.io/hub/)**
