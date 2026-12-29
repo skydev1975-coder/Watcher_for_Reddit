@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Watcher for Reddit",
   "short_name": "Watcher",
-  "version": "3.1.0",
+  "version": "3.3.0",
   "description": "Clean up Reddit: mute subreddits, users and words, and hide promoted, NSFW and low-upvote posts. Not affiliated with Reddit.",
   "author": "skyDev",
   "homepage_url": "https://antiripple.github.io",
@@ -45,6 +45,18 @@
         "content.css"
       ],
       "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.reddit.com/*",
+        "https://old.reddit.com/*",
+        "https://new.reddit.com/*"
+      ],
+      "js": [
+        "shared.js",
+        "panel.js"
+      ],
+      "run_at": "document_idle"
     }
   ],
   "browser_specific_settings": {
@@ -56,6 +68,9 @@
           "none"
         ]
       }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
     }
   }
 }

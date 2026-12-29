@@ -27,3 +27,6 @@ article:hover .rw-bar, .rw-bar:hover, shreddit-post:hover + .rw-bar { opacity: 1
 }
 .rw-toast.rw-show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
 .rw-toast button { background: none; border: 0; color: #e0824f; font: 600 14px system-ui, "Segoe UI", sans-serif; cursor: pointer; padding: 0; }
+
+/* blur mode: muted posts stay in place, blurred; click to reveal */
+.rw-blur { filter: blur(18px) grayscale(1) !important; opacity: .55 !important; cursor: pointer !important; user-select: none !important; }

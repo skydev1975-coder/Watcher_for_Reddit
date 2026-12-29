@@ -2,6 +2,8 @@
 
 <a href="https://antiripple.github.io/apps/reddit-watcher.html"><img src="docs/cover.jpg" alt="Watcher for Reddit" width="100%"></a>
 
+**⬇️ [Download the latest version](https://github.com/skydev1975-coder/Watcher_for_Reddit/releases/latest)** · Firefox users: [get it on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/watcher-for-reddit/)
+
 _Formerly called Reddit Watcher. Not made by or affiliated with Reddit, Inc._
 
 Clean up Reddit. Mute what you never want to see. Free, no account, nothing leaves your browser.
@@ -24,6 +26,12 @@ Works in Chrome, Edge, Brave, Opera and Firefox, on both new and old Reddit.
 - **On/off switch,** a hidden-post counter, Dark and Light looks, and backup and restore
 
 Opening a post directly always shows it, even if its subreddit is muted.
+
+## On your phone (Android)
+Works in Firefox for Android, even from a Reddit shortcut on your home screen.
+1. Open Reddit in Firefox and tap the menu, then **Add to Home screen**.
+2. Open Reddit from that shortcut. Tap the small 👁️ button.
+3. Add what you don't want to see. Pick **Hide** or **Blur**. Done.
 
 ## Install by hand
 For Chrome, Edge, Brave and Opera, until it's in the Chrome Web Store:

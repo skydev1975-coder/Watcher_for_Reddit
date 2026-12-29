@@ -11,6 +11,8 @@
   style.id = "rw-rules";
 
   const isPostPage = () => /\/comments\//.test(location.pathname);
+  const BLUR_CSS = "filter: blur(18px) grayscale(1) !important; opacity: .55 !important; cursor: pointer !important; user-select: none !important;";
+  const blurMode = () => S.mode === "blur";
 
   async function loadState() {
     const s = await chrome.storage.local.get(["settings", "mutes"]);
@@ -38,7 +40,13 @@
     }
     if (S.hideAds) r.push(`shreddit-ad-post${free}`, `.thing.promoted${free}`, `.promotedlink${free}`);
     if (S.hideNsfw) r.push(`${feed}shreddit-post[nsfw]${free}`, `${feed}.thing.over18${free}`);
-    style.textContent = r.length ? r.join(",\n") + " { display: none !important; }" : "";
+    if (S.mode === "blur") {
+      // blur the whole post card (the <article> around a new-Reddit post), not just its inside
+      const blurred = r.map(sel => sel.replace(/shreddit-post\[(.*)\]:not\(\[data-rw-show\]\)$/, "article:has(> shreddit-post[$1]:not([data-rw-show]))"));
+      style.textContent = blurred.length ? blurred.join(",\n") + " { " + BLUR_CSS + " }" : "";
+    } else {
+      style.textContent = r.length ? r.join(",\n") + " { display: none !important; }" : "";
+    }
   }
 
   // ---------- read posts (new Reddit + old Reddit)
@@ -151,13 +159,15 @@
   }
 
   function hide(el, box, reason, kind) {
-    const off = !!reason && !S.showStub;
-    box.classList.toggle("rw-hidden", !!reason);
+    const blur = blurMode();
+    const off = !!reason && !S.showStub && !blur;
+    box.classList.toggle("rw-hidden", !!reason && !blur);
+    box.classList.toggle("rw-blur", !!reason && blur);
     const bar = el.nextElementSibling;
     if (bar && bar.classList.contains("rw-bar")) bar.classList.toggle("rw-hidden", !!reason);
     const hr = box.nextElementSibling;
     if (hr && hr.tagName === "HR" && box !== el) hr.classList.toggle("rw-hidden", off);
-    setStub(el, box, reason, kind);
+    setStub(el, box, blur ? "" : reason, kind);
     if (reason) {
       pageCount++;
       if (!counted.has(el)) { counted.add(el); newHidden++; }
@@ -203,6 +213,19 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove("rw-show"), 5000);
   }
+
+  // ---------- blur mode: click a blurred post or comment to reveal it
+  document.addEventListener("click", (e) => {
+    const box = e.target.closest && e.target.closest(".rw-blur");
+    if (!box) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const el = box.matches("shreddit-post, shreddit-ad-post, shreddit-comment, .thing") ? box
+      : box.querySelector("shreddit-post, shreddit-ad-post") || box;
+    el.dataset.rwShow = "1";
+    box.classList.remove("rw-blur");
+    scan();
+  }, true);
 
   // ---------- wiring
   chrome.runtime.onMessage.addListener((msg, sender, reply) => {

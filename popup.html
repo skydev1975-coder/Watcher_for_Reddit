@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Watcher for Reddit</title>
 <link rel="stylesheet" href="popup.css">
 </head>
@@ -45,6 +46,10 @@
 
   <!-- FILTERS -->
   <section id="tab-filters" class="tab">
+    <div class="opt">
+      <div class="grow"><b>When muted</b><small>Hide it, or blur it so you can click to reveal</small></div>
+      <select id="mode" class="field"><option value="hide">Hide completely</option><option value="blur">Blur (click to reveal)</option></select>
+    </div>
     <label class="opt"><input type="checkbox" id="hideAds"><div><b>Hide promoted posts</b><small>Ads in your feed</small></div></label>
     <label class="opt"><input type="checkbox" id="hideNsfw"><div><b>Hide NSFW posts</b><small>Posts marked 18+</small></div></label>
     <label class="opt"><input type="checkbox" id="hideComments"><div><b>Hide comments from muted users</b><small>Not just their posts</small></div></label>
@@ -52,7 +57,7 @@
       <div class="grow"><b>Hide low-upvote posts</b><small>Feed posts under this score. 0 = off</small></div>
       <input type="number" id="minScore" class="field num" min="0" step="10">
     </div>
-    <label class="opt"><input type="checkbox" id="showStub"><div><b>Leave a small “Hidden” line</b><small>So you can still tap Show</small></div></label>
+    <label class="opt" id="stubOpt"><input type="checkbox" id="showStub"><div><b>Leave a small “Hidden” line</b><small>So you can still tap Show (Hide mode only)</small></div></label>
   </section>
 
   <!-- SETTINGS -->
@@ -77,6 +82,7 @@
       <details class="tips"><summary>Tips</summary>
         <p>Hover any post on Reddit for quick <b>Mute</b> buttons. Changed your mind? Hit <b>Undo</b>.</p>
         <p>Muted words match whole words only: “cat” won't hide “category”.</p>
+        <p>Prefer to peek? Set <b>When muted</b> to <b>Blur</b> on the Filters tab, then click a blurred post to see it.</p>
         <p>The switch at the top turns everything off for a moment without losing your lists.</p>
         <p>Nothing leaves your browser. No account, no tracking.</p>
       </details>

@@ -2,6 +2,8 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let S = null, pageCount = null;
+// On Android the popup opens full screen; let the CSS widen it.
+try { chrome.runtime.getPlatformInfo().then(i => { if (i && i.os === 'android') document.documentElement.classList.add('android'); }).catch(() => {}); } catch (e) {}
 
 function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);
@@ -65,6 +67,9 @@ function render() {
   for (const k of ["hideAds", "hideNsfw", "hideComments", "showStub", "pageButtons"]) $("#" + k).checked = !!st[k];
   if (document.activeElement !== $("#minScore")) $("#minScore").value = String(st.minScore || 0);
   $("#theme").value = st.theme;
+  $("#mode").value = st.mode === "blur" ? "blur" : "hide";
+  $("#showStub").disabled = st.mode === "blur";
+  $("#stubOpt").style.opacity = st.mode === "blur" ? ".5" : "";
   $("#ver").textContent = "v" + RW.VERSION;
 }
 
@@ -131,6 +136,7 @@ function wire() {
     $("#" + k).addEventListener("change", e => setSetting(k, e.target.checked));
   $("#minScore").addEventListener("change", e => setSetting("minScore", Math.max(0, parseInt(e.target.value, 10) || 0)));
   $("#theme").addEventListener("change", e => setSetting("theme", e.target.value));
+  $("#mode").addEventListener("change", e => setSetting("mode", e.target.value));
   $("#export").addEventListener("click", exportBackup);
   $("#import").addEventListener("click", () => $("#importFile").click());
   $("#importFile").addEventListener("change", e => { if (e.target.files[0]) importBackup(e.target.files[0]); e.target.value = ""; });

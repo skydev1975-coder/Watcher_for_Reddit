@@ -1,12 +1,13 @@
 // Watcher for Reddit - shared rules (used by the page script and the popup)
 // by skyDev / Anti Ripple
 var RW = (function () {
-  const VERSION = "3.1.0";
+  const VERSION = "3.3.0";
   const SUPPORT_URL = "https://antiripple.github.io";
 
   const DEFAULTS = {
     settings: {
       enabled: true,        // master on/off
+      mode: "hide",         // "hide" removes muted posts, "blur" blurs them (click to reveal)
       hideNsfw: false,
       hideAds: true,        // promoted posts
       minScore: 0,          // hide feed posts below this many upvotes (0 = off)
